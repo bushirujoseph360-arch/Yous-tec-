@@ -1,0 +1,26 @@
+{
+  "entities": {
+    "Subscription": {
+      "title": "Abonnement",
+      "description": "Un abonnement mobile, streaming, musique, etc.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Nom du service" },
+        "price": { "type": "number", "description": "Prix de l'abonnement" },
+        "currency": { "type": "string", "description": "Devise (ex: €)" },
+        "category": { "type": "string", "description": "Catégorie de l'abonnement" },
+        "billingCycle": { "type": "string", "enum": ["mensuel", "annuel"], "description": "Cycle de facturation" },
+        "nextBillingDate": { "type": "string", "format": "date", "description": "Date de la prochaine facture" },
+        "color": { "type": "string", "description": "Couleur associée au service" },
+        "uid": { "type": "string", "description": "ID de l'utilisateur propriétaire" }
+      },
+      "required": ["name", "price", "category", "billingCycle", "nextBillingDate", "uid"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/subscriptions/{subscriptionId}": {
+      "schema": "Subscription",
+      "description": "Liste des abonnements d'un utilisateur"
+    }
+  }
+}
